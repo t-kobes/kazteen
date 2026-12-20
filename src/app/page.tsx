@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search, Sparkles } from "lucide-react";
-import { Diagram } from "@/components/metro/Diagram";
+import { Diagram, DiagramLegend, MetroScope } from "@/components/metro/Diagram";
+import { StationPlate } from "@/components/metro/StationPlate";
+import { ScoreLine } from "@/components/metro/ScoreLine";
 import { DepartureBoard } from "@/components/metro/DepartureBoard";
 import { LineBullet } from "@/components/metro/LineBullet";
 import { ButtonLink } from "@/components/ui/Button";
@@ -26,31 +28,35 @@ export default function Home() {
   return (
     <>
       <section className="mx-auto max-w-[1240px] px-5 pt-8 md:px-8 md:pt-10">
-        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5 lg:pt-6">
-            <h1 className="display text-[clamp(2.9rem,6.4vw,5rem)]">Куда ведёт твоя пара?</h1>
-            <p className="mt-6 max-w-[34rem] text-[1.2rem] leading-[1.5] text-ink-2">
-              На ЕНТ сдают два профильных предмета, и эта пара решает, на какие специальности ты
-              сможешь подать документы. Выбирают её один раз. KTC помогает выбрать пару от будущей
-              профессии, а не от любимого предмета.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/test">
-                Построить маршрут <ArrowRight className="h-5 w-5" aria-hidden="true" />
-              </ButtonLink>
-              <ButtonLink href="/navigator" variant="secondary">
-                Схема пар
-              </ButtonLink>
+        <MetroScope>
+          <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-5">
+              <StationPlate>Куда ведёт твоя пара?</StationPlate>
+              <p className="mt-6 max-w-[34rem] text-[1.15rem] leading-[1.5] text-ink-2">
+                На ЕНТ сдают два профильных предмета, и эта пара решает, на какие специальности ты
+                сможешь подать документы. Выбирают её один раз. KTC помогает выбрать пару от будущей
+                профессии, а не от любимого предмета.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <ButtonLink href="/test">
+                  Построить маршрут <ArrowRight className="h-5 w-5" aria-hidden="true" />
+                </ButtonLink>
+                <ButtonLink href="/navigator" variant="secondary">
+                  Схема пар
+                </ButtonLink>
+              </div>
+              <p className="signage mt-4 text-[1rem] text-ink-3">36 вопросов · 5 минут · без регистрации</p>
+              <DiagramLegend bullet="sm" className="mt-7 hidden lg:block" />
             </div>
-            <p className="signage mt-5 text-[1rem] text-ink-3">36 вопросов · 5 минут · без регистрации</p>
-          </div>
 
-          <div className="lg:col-span-7 lg:mx-auto lg:w-full lg:max-w-[600px]">
-            <Diagram />
+            <div className="lg:col-span-7 lg:mx-auto lg:w-full lg:max-w-[620px]">
+              <Diagram caption={false} />
+              <DiagramLegend className="mt-5 lg:hidden" />
+            </div>
           </div>
-        </div>
+        </MetroScope>
 
-        <DepartureBoard className="mt-8" />
+        <DepartureBoard className="mt-6" />
       </section>
 
       <section aria-labelledby="route-title" className="mx-auto mt-28 max-w-[1240px] px-5 md:px-8">
@@ -116,17 +122,22 @@ export default function Home() {
             Открыть калькулятор
           </ButtonLink>
         </div>
-        <ul className="grid self-end sm:grid-cols-2 lg:col-span-7">
-          {THRESHOLDS.map((t) => (
-            <li key={t.id} className="flex items-baseline gap-4 border-b border-rule py-4 sm:odd:pr-6">
-              <span className="signage tnum w-16 shrink-0 text-[2.6rem] leading-none">{t.min}</span>
-              <span>
-                <span className="block font-[700]">{t.label}</span>
-                <span className="text-[0.95rem] text-ink-3">{t.hint}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="self-end lg:col-span-7">
+          <div className="hidden md:block">
+            <ScoreLine />
+          </div>
+          <ul className="grid sm:grid-cols-2">
+            {THRESHOLDS.map((t) => (
+              <li key={t.id} className="flex items-baseline gap-4 border-b border-rule py-4 sm:odd:pr-6">
+                <span className="signage tnum w-14 shrink-0 text-[2.3rem] leading-none">{t.min}</span>
+                <span>
+                  <span className="block font-[700]">{t.label}</span>
+                  <span className="text-[0.95rem] text-ink-3">{t.hint}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section aria-labelledby="mentor-title" className="mt-28 bg-plate py-20">
@@ -185,7 +196,15 @@ export default function Home() {
               учеников KTC остаётся бесплатным.
             </p>
           </div>
-          <div className="flex items-end lg:col-span-5 lg:justify-end">
+          <div className="flex flex-col justify-between gap-8 lg:col-span-5 lg:items-end">
+            <div className="w-full max-w-[22rem]" aria-hidden="true">
+              <svg viewBox="0 0 320 60" className="h-auto w-full">
+                <path d="M6 30 H200" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+                <path d="M200 30 H290" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeDasharray="2 14" />
+                <circle cx="300" cy="30" r="13" fill="none" stroke="currentColor" strokeWidth="5" strokeDasharray="6 5" />
+              </svg>
+              <p className="signage mt-1 text-right text-[1rem]">Кабинет для школ · строится</p>
+            </div>
             <Link
               href="/schools"
               className="signage inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[1.12rem] text-ink transition-transform hover:-translate-y-0.5"

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Diagram } from "@/components/metro/Diagram";
 import { LineBullet } from "@/components/metro/LineBullet";
+import { StationPlate } from "@/components/metro/StationPlate";
 import { ButtonLink } from "@/components/ui/Button";
 import { LINES } from "@/lib/ent/lines";
 import { KEY_RULES, SOURCES } from "@/lib/ent/rules";
@@ -17,7 +18,7 @@ export default function NavigatorPage() {
     <div className="mx-auto max-w-[1240px] px-5 pt-10 md:px-8 md:pt-14">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h1 className="display text-[clamp(2.6rem,5.4vw,4.3rem)]">Схема профильных пар</h1>
+          <StationPlate size="text-[clamp(2.3rem,4.6vw,3.8rem)]">Схема профильных пар</StationPlate>
           <p className="mt-6 max-w-[34rem] text-[1.15rem] text-ink-2">
             Каждая пара — это линия. Станции на ней — направления, куда она ведёт. Кружки с обводкой —
             пересадки: туда можно попасть и с других линий. Выбирай линию от станции, а не наоборот.

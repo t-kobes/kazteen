@@ -8,7 +8,7 @@ import { matchLines } from "@/lib/riasec/match";
 import { LINE_BY_ID } from "@/lib/ent/lines";
 import { clientKey, consumeLocal } from "@/lib/ratelimit";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 const Body = z.object({ code: z.string().max(40), questionnaire: QuestionnaireSchema });
 
@@ -56,12 +56,16 @@ export async function POST(req: Request) {
       "Направления выбирай из станций линий, которые совпадают с профилем, но учитывай анкету: слабый предмет в паре — это риск, о нём надо сказать прямо.",
       "Если пробный балл ниже нужного порога, скажи, сколько не хватает, и как это закрыть, без драматизма.",
       "Шаги должны быть привязаны к датам из справки (окна ЕНТ) и к сегодняшнему дню.",
+      "Январская и мартовская сессии — для платного обучения и отдельных категорий. Не советуй их как «пробу» и не утверждай, что они засчитываются для гранта; для тренировки предлагай пробные ЕНТ. Для гранта важна основная сессия.",
+      "Никаких числовых ориентиров проходных баллов («100+», «120») — их нет в справке. Вместо этого предложи спросить наставника про проходные баллы прошлых лет в конкретных вузах.",
+      "Пары называй словами («Математика — Физика»). Технические id линий (mf, mi и т. п.) пиши только в поле line, никогда в тексте.",
       SAFETY,
       entFacts(),
     ].join("\n\n"),
     prompt: `${profileFacts(profile, matches)}\n\nАнкета:\n${anketa}\n\nСделай разбор.`,
     output: Output.object({ schema: AnalysisSchema }),
     providerOptions: thinking("medium"),
+    maxRetries: 1,
   });
 
   return createUIMessageStreamResponse({

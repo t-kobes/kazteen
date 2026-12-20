@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { ArrowRight, Check, Link2 } from "lucide-react";
 import { Diagram } from "@/components/metro/Diagram";
 import { LineBullet } from "@/components/metro/LineBullet";
+import { StationPlate } from "@/components/metro/StationPlate";
 import { ButtonLink } from "@/components/ui/Button";
 import { AnalysisPanel } from "@/components/ai/AnalysisPanel";
 import { SaveResult } from "./SaveResult";
@@ -41,7 +42,7 @@ export function ResultView() {
     <div className="mx-auto max-w-[1240px] px-5 pt-10 md:px-8 md:pt-14">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <h1 className="display text-[clamp(2.6rem,6.4vw,4.8rem)]">Три линии, которые тебе подходят</h1>
+          <StationPlate size="text-[clamp(2.3rem,4.8vw,3.9rem)]">Три линии, которые тебе подходят</StationPlate>
           <p className="mt-5 max-w-[36rem] text-[1.15rem] text-ink-2">
             Твой профиль: <strong className="font-[700] text-ink">{SCALES[lead[0]].name} + {SCALES[lead[1]].name}</strong>.
             Ниже пары, которые сильнее всего совпадают с твоими интересами. Нажми на линию, чтобы увидеть все станции.

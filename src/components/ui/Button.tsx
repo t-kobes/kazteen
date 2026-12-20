@@ -5,7 +5,7 @@ type Variant = "primary" | "secondary" | "quiet";
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_1px_0_rgba(18,22,25,0.25),0_10px_24px_-12px_var(--accent)] hover:brightness-[1.06] active:translate-y-px",
+    "bg-[var(--accent)] text-[var(--on-accent)] shadow-[0_1px_0_rgba(18,22,25,0.28)] hover:brightness-[1.06] active:translate-y-px",
   secondary: "border-2 border-ink bg-plate text-ink hover:bg-ink hover:text-white active:translate-y-px",
   quiet: "text-ink underline decoration-2 underline-offset-4 hover:decoration-[var(--accent)]",
 };

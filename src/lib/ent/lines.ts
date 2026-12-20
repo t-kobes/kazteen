@@ -247,6 +247,9 @@ export const LINES: Line[] = [
   },
 ];
 
+// Неразрывный пробел перед тире: строка заголовка не начнётся с «—».
+for (const line of LINES) line.name = line.name.replace(" — ", "\u00A0— ");
+
 export const LINE_BY_ID = Object.fromEntries(LINES.map((l) => [l.id, l])) as Record<LineId, Line>;
 
 export function isLineId(v: string): v is LineId {

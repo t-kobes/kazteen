@@ -7,7 +7,7 @@ import { decodeProfile } from "@/lib/riasec/score";
 import { matchLines } from "@/lib/riasec/match";
 import { clientKey, consumeLocal } from "@/lib/ratelimit";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 const Body = z.object({
   messages: z.array(z.custom<UIMessage>()).min(1).max(40),
@@ -53,6 +53,7 @@ export async function POST(req: Request) {
     messages: await convertToModelMessages(history),
     tools: { google_search: google.tools.googleSearch({}) },
     providerOptions: thinking("low"),
+    maxRetries: 1,
   });
 
   return createUIMessageStreamResponse({

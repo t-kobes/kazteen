@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { LINE_BY_ID, type LineId } from "@/lib/ent/lines";
 import { buildFan, DIAGRAM_ORDER, FAN_COMPACT, FAN_WIDE, type FanLayout } from "@/lib/metro/fan";
@@ -30,16 +30,19 @@ export function setPageAccent(id: LineId | null) {
   root.style.setProperty("--on-accent", line.onColor);
 }
 
-export function Diagram({
-  lit = [],
-  floodAccent = true,
-  animate = true,
-  caption = true,
-  className = "",
-  label = "Схема профильных пар ЕНТ: 12 пар и творческий экзамен расходятся из одной точки",
-}: DiagramProps) {
-  const wide = useMemo(() => buildFan(FAN_WIDE), []);
-  const compact = useMemo(() => buildFan(FAN_COMPACT), []);
+interface MetroState {
+  active: LineId | null;
+  pinned: LineId | null;
+  lit: LineId[];
+  stateOf: (id: LineId) => "on" | "off";
+  setHover: (id: LineId | null) => void;
+  select: (id: LineId) => void;
+}
+
+const MetroContext = createContext<MetroState | null>(null);
+
+/** Общее состояние схемы: подпись и легенду можно поставить отдельно от самой схемы. */
+export function MetroScope({ lit = [], floodAccent = true, children }: { lit?: LineId[]; floodAccent?: boolean; children: ReactNode }) {
   const [hover, setHover] = useState<LineId | null>(null);
   const [pinned, setPinned] = useState<LineId | null>(null);
   const active = hover ?? pinned;
@@ -52,24 +55,54 @@ export function Diagram({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active, litKey, floodAccent]);
 
-  useEffect(() => () => {
-    if (floodAccent) setPageAccent(null);
-  }, [floodAccent]);
+  useEffect(
+    () => () => {
+      if (floodAccent) setPageAccent(null);
+    },
+    [floodAccent],
+  );
 
-  const stateOf = (id: LineId): "on" | "off" => {
-    if (active) return id === active ? "on" : "off";
-    if (lit.length) return lit.includes(id) ? "on" : "off";
-    return "on";
-  };
+  const value = useMemo<MetroState>(
+    () => ({
+      active,
+      pinned,
+      lit,
+      stateOf: (id) => (active ? (id === active ? "on" : "off") : lit.length ? (lit.includes(id) ? "on" : "off") : "on"),
+      setHover,
+      select: (id) => setPinned((p) => (p === id ? null : id)),
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [active, pinned, litKey],
+  );
+  return <MetroContext.Provider value={value}>{children}</MetroContext.Provider>;
+}
 
-  const select = (id: LineId) => setPinned((p) => (p === id ? null : id));
+function useMetro() {
+  const ctx = useContext(MetroContext);
+  if (!ctx) throw new Error("Diagram вне MetroScope");
+  return ctx;
+}
 
-  const svgProps = {
-    stateOf,
-    active,
-    onHover: setHover,
-    onSelect: select,
-  };
+export function Diagram(props: DiagramProps) {
+  const ctx = useContext(MetroContext);
+  if (ctx) return <DiagramFigure {...props} />;
+  return (
+    <MetroScope lit={props.lit} floodAccent={props.floodAccent}>
+      <DiagramFigure {...props} />
+    </MetroScope>
+  );
+}
+
+function DiagramFigure({
+  animate = true,
+  caption = true,
+  className = "",
+  label = "Схема профильных пар ЕНТ: 12 пар и творческий экзамен расходятся из одной точки",
+}: DiagramProps) {
+  const wide = useMemo(() => buildFan(FAN_WIDE), []);
+  const compact = useMemo(() => buildFan(FAN_COMPACT), []);
+  const { stateOf, active, setHover, select } = useMetro();
+  const svgProps = { stateOf, active, onHover: setHover, onSelect: select };
 
   return (
     <figure className={`metro ${animate ? "metro-draw" : ""} ${className}`}>
@@ -89,47 +122,53 @@ export function Diagram({
       >
         <Tracks layout={compact} variant="compact" {...svgProps} />
       </svg>
-
       {caption && (
         <figcaption className="mt-5">
-          <div role="group" aria-label="Линии" className="flex flex-wrap gap-1.5">
-            {DIAGRAM_ORDER.map((id) => {
-              const on = stateOf(id) === "on";
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => select(id)}
-                  onPointerEnter={(e) => e.pointerType === "mouse" && setHover(id)}
-                  onPointerLeave={() => setHover(null)}
-                  aria-pressed={pinned === id}
-                  aria-label={`${LINE_BY_ID[id].name}`}
-                  className="rounded-full p-0.5 transition-transform hover:-translate-y-0.5 aria-pressed:ring-2 aria-pressed:ring-ink aria-pressed:ring-offset-2 aria-pressed:ring-offset-ground"
-                >
-                  <LineBullet id={id} size="md" dim={!on} />
-                </button>
-              );
-            })}
-          </div>
-          <LineCaption id={active ?? (lit.length === 1 ? lit[0] : null)} />
+          <DiagramLegend />
         </figcaption>
       )}
     </figure>
   );
 }
 
+/** Кружки линий (клавиатурный доступ к схеме) и подпись выбранной линии. */
+export function DiagramLegend({ className = "", bullet = "md" }: { className?: string; bullet?: "sm" | "md" }) {
+  const { stateOf, setHover, select, pinned, active, lit } = useMetro();
+  return (
+    <div className={className}>
+      <div role="group" aria-label="Линии" className="flex flex-wrap gap-1.5">
+        {DIAGRAM_ORDER.map((id) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => select(id)}
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHover(id)}
+            onPointerLeave={() => setHover(null)}
+            aria-pressed={pinned === id}
+            aria-label={LINE_BY_ID[id].name}
+            className="rounded-full p-0.5 transition-transform hover:-translate-y-0.5 aria-pressed:ring-2 aria-pressed:ring-ink aria-pressed:ring-offset-2 aria-pressed:ring-offset-ground"
+          >
+            <LineBullet id={id} size={bullet} dim={stateOf(id) !== "on"} />
+          </button>
+        ))}
+      </div>
+      <LineCaption id={active ?? (lit.length === 1 ? lit[0] : null)} />
+    </div>
+  );
+}
+
 function LineCaption({ id }: { id: LineId | null }) {
   if (!id) {
     return (
-      <p className="mt-4 min-h-[5.5rem] text-ink-2">
-        Нажми на линию или её кружок — увидишь, какие направления открывает пара. Пересадок между
-        линиями нет: пару выбирают один раз на весь год.
+      <p className="mt-4 text-ink-2">
+        Нажми на линию или кружок — увидишь, куда ведёт пара. Пересадок нет: пару выбирают один раз
+        на весь год.
       </p>
     );
   }
   const line = LINE_BY_ID[id];
   return (
-    <div className="mt-4 min-h-[5.5rem]" aria-live="polite">
+    <div className="mt-4 min-h-[6.5rem]" aria-live="polite">
       <p className="flex items-center gap-2 text-[1.15rem] font-[700]">
         <LineBullet id={id} size="sm" />
         {line.name}
@@ -221,7 +260,6 @@ function Tracks({
                 className="signage"
                 fontSize={12.5}
                 fill={on ? "var(--color-ink)" : "var(--color-ink-3)"}
-                opacity={on ? 1 : 0.55}
               >
                 {line.name}
               </text>

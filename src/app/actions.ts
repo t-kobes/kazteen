@@ -69,17 +69,19 @@ const LeadSchema = z.object({
   comment: z.string().trim().max(1000).optional(),
 });
 
-export type LeadState = { ok: boolean; error?: string; fields?: Record<string, string> } | null;
+export type LeadState = { ok: boolean; error?: string; fields?: Record<string, string>; values?: Record<string, string> } | null;
 
 export async function submitSchoolLead(_prev: LeadState, form: FormData): Promise<LeadState> {
   if (form.get("website")) return { ok: true }; // ловушка для ботов
-  const parsed = LeadSchema.safeParse(Object.fromEntries(form));
+  const raw = Object.fromEntries(form) as Record<string, string>;
+  const values = Object.fromEntries(Object.entries(raw).filter(([k]) => k !== "website" && !k.startsWith("$")).map(([k, v]) => [k, String(v).slice(0, 1000)]));
+  const parsed = LeadSchema.safeParse(raw);
   if (!parsed.success) {
     const fields: Record<string, string> = {};
     for (const issue of parsed.error.issues) fields[String(issue.path[0])] ??= issue.message;
-    return { ok: false, error: "Проверьте поля формы.", fields };
+    return { ok: false, error: "Проверьте поля формы.", fields, values };
   }
-  if (!hasDatabase()) return { ok: false, error: "Приём заявок временно недоступен. Напишите нам в Telegram." };
+  if (!hasDatabase()) return { ok: false, error: "Приём заявок временно недоступен. Напишите нам в Telegram.", values };
   const { students, ...rest } = parsed.data;
   await db.insert(schoolLeads).values({ ...rest, students: students ?? null, comment: rest.comment || null });
   return { ok: true };

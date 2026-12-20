@@ -84,7 +84,6 @@ select {
 }
 
 .display {
-  hyphens: auto;
   overflow-wrap: break-word;
   font-weight: 800;
   letter-spacing: -0.025em;

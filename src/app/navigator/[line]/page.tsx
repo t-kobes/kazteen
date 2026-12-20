@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Calculator, Sparkles } from "lucide-react";
 import { AccentFlood } from "@/components/metro/AccentFlood";
 import { LineBullet } from "@/components/metro/LineBullet";
+import { StripMap } from "@/components/metro/StripMap";
 import { ButtonLink } from "@/components/ui/Button";
 import { LINES, LINE_BY_ID, isLineId, type Line, type LineId } from "@/lib/ent/lines";
 import { CHECKED_AT, KEY_RULES, SOURCES, THRESHOLDS, type ThresholdId } from "@/lib/ent/rules";
@@ -68,39 +69,16 @@ export default async function LinePage({ params }: { params: Promise<{ line: str
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-[1240px] gap-14 px-5 pt-14 md:px-8 lg:grid-cols-12">
-        <section aria-labelledby="stations-title" className="lg:col-span-6">
-          <h2 id="stations-title" className="text-[1.8rem] font-[800] tracking-[-0.01em]">
-            Станции линии
-          </h2>
-          <ol className="relative mt-8">
-            <span aria-hidden="true" className="absolute bottom-4 left-[13px] top-4 w-[8px] rounded-full" style={{ background: l.color }} />
-            {l.stations.map((s) => (
-              <li key={s.id} className="relative flex min-h-16 items-start gap-5 pb-6 pl-12">
-                {s.interchange?.length ? (
-                  <span aria-hidden="true" className="absolute left-0 top-0.5 h-[34px] w-[34px] rounded-full border-[6px] border-ink bg-white" />
-                ) : (
-                  <span aria-hidden="true" className="absolute left-[21px] top-[13px] h-[8px] w-[18px] rounded-r-sm" style={{ background: l.color }} />
-                )}
-                <div>
-                  <p className="text-[1.3rem] font-[700] leading-tight">{s.name}</p>
-                  {s.interchange?.length ? (
-                    <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[0.95rem] text-ink-3">
-                      <span>Пересадка:</span>
-                      {s.interchange.map((o) => (
-                        <Link key={o} href={`/navigator/${o}`} aria-label={LINE_BY_ID[o].name} className="transition-transform hover:-translate-y-0.5">
-                          <LineBullet id={o} size="sm" />
-                        </Link>
-                      ))}
-                    </p>
-                  ) : null}
-                </div>
-              </li>
-            ))}
-          </ol>
-        </section>
+      <section aria-labelledby="stations-title" className="mx-auto max-w-[1240px] px-5 pt-14 md:px-8">
+        <h2 id="stations-title" className="text-[1.8rem] font-[800] tracking-[-0.01em]">
+          Станции линии
+        </h2>
+        <StripMap line={l} />
+      </section>
 
-        <aside className="space-y-10 lg:col-span-6">
+      <div className="mx-auto mt-16 max-w-[1240px] px-5 md:px-8">
+      <div className="grid gap-x-12 gap-y-12 border-t-[3px] border-ink pt-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="space-y-10">
           {l.verified.length > 0 && (
             <div>
               <h2 className="signage text-[1.1rem] text-ink-3">Сверено с перечнем НЦТ</h2>
@@ -114,32 +92,34 @@ export default async function LinePage({ params }: { params: Promise<{ line: str
               </ul>
             </div>
           )}
-
-          <div>
-            <h2 className="signage text-[1.1rem] text-ink-3">Минимальные пороги для этой линии</h2>
-            <ul className="mt-3">
-              {thresholds.map((t) => (
-                <li key={t.id} className="flex items-baseline gap-4 border-b border-rule py-3">
-                  <span className="signage tnum w-12 text-[2rem] leading-none">{t.min}</span>
-                  <span>
-                    <span className="block font-[700]">{t.label}</span>
-                    <span className="text-[0.95rem] text-ink-3">{t.hint}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <p className="mt-3 text-[0.95rem] text-ink-3">Порог — допуск к конкурсу. Проходной балл на грант обычно заметно выше и свой у каждого вуза.</p>
-          </div>
-
           <div>
             <h2 className="signage text-[1.1rem] text-ink-3">Помни</h2>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-3 space-y-3">
               {KEY_RULES.slice(0, 2).map((r) => (
                 <li key={r} className="text-[1.02rem]">{r}</li>
               ))}
             </ul>
           </div>
+        </div>
 
+        <div>
+          <h2 className="signage text-[1.1rem] text-ink-3">Минимальные пороги для этой линии</h2>
+          <ul className="mt-3">
+            {thresholds.map((t) => (
+              <li key={t.id} className="flex items-baseline gap-4 border-b border-rule py-3">
+                <span className="signage tnum w-12 text-[2rem] leading-none">{t.min}</span>
+                <span>
+                  <span className="block font-[700]">{t.label}</span>
+                  <span className="text-[0.95rem] text-ink-3">{t.hint}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[0.95rem] text-ink-3">Порог — допуск к конкурсу. Проходной балл на грант обычно заметно выше и свой у каждого вуза.</p>
+        </div>
+
+        <div className="space-y-6 md:col-span-2 lg:col-span-1">
+          <h2 className="signage text-[1.1rem] text-ink-3">Дальше</h2>
           <div className="flex flex-wrap gap-3">
             <ButtonLink href={`/mentor?q=${encodeURIComponent(question)}`}>
               <Sparkles className="h-5 w-5" aria-hidden="true" /> Спросить наставника
@@ -148,7 +128,6 @@ export default async function LinePage({ params }: { params: Promise<{ line: str
               <Calculator className="h-5 w-5" aria-hidden="true" /> Посчитать баллы
             </ButtonLink>
           </div>
-
           <p className="text-[0.92rem] text-ink-3">
             Станции — по открытым источникам, сверено {CHECKED_AT.split("-").reverse().join(".")}. Точную пару для
             программы проверь на{" "}
@@ -157,7 +136,8 @@ export default async function LinePage({ params }: { params: Promise<{ line: str
             </a>
             .
           </p>
-        </aside>
+        </div>
+      </div>
       </div>
 
       <nav aria-label="Соседние линии" className="mx-auto mt-20 flex max-w-[1240px] flex-wrap justify-between gap-4 border-t border-rule px-5 pt-6 md:px-8">

@@ -34,7 +34,7 @@ npm run dev
 | Переменная | Зачем |
 | --- | --- |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | ключ Gemini API |
-| `GEMINI_MODEL` | модель, по умолчанию `gemini-3.5-flash` |
+| `GEMINI_MODEL` | основная модель, по умолчанию `gemini-3.5-flash`; при перегрузке запрос сам уходит на запасные |
 | `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | Neon Postgres |
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | сессии |
 | `NEXT_PUBLIC_SITE_URL` | адрес сайта для SEO |
