@@ -28,7 +28,7 @@ export default function Home() {
       <section className="mx-auto max-w-[1240px] px-5 pt-8 md:px-8 md:pt-10">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5 lg:pt-6">
-            <h1 className="display text-[clamp(3rem,7.2vw,5.6rem)]">Куда ведёт твоя пара?</h1>
+            <h1 className="display text-[clamp(2.9rem,6.4vw,5rem)]">Куда ведёт твоя пара?</h1>
             <p className="mt-6 max-w-[34rem] text-[1.2rem] leading-[1.5] text-ink-2">
               На ЕНТ сдают два профильных предмета, и эта пара решает, на какие специальности ты
               сможешь подать документы. Выбирают её один раз. KTC помогает выбрать пару от будущей
@@ -68,7 +68,7 @@ export default function Home() {
                 aria-hidden="true"
                 className="absolute left-0 top-0 h-8 w-8 rounded-full border-[5px] border-ink bg-white md:left-0"
               />
-              <h3 className="text-[1.6rem] font-[820] tracking-[-0.01em]">
+              <h3 className="text-[1.6rem] font-[800] tracking-[-0.01em]">
                 <span className="sr-only">Шаг {i + 1}. </span>
                 {step.title}
               </h3>

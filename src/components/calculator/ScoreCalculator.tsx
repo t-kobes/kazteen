@@ -140,7 +140,7 @@ function Instrument({ f, label, value, onChange }: { f: FieldResult; label: stri
   return (
     <div className="grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 py-4">
       <label htmlFor={id} className="min-w-0">
-        <span className="block text-[1.15rem] font-[760] leading-tight">{label}</span>
+        <span className="block text-[1.15rem] font-[700] leading-tight">{label}</span>
         <span className="signage tnum text-[0.95rem] text-ink-3">
           максимум {f.max} · минимум {f.min}
         </span>

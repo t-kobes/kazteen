@@ -130,7 +130,7 @@ function LineCaption({ id }: { id: LineId | null }) {
   const line = LINE_BY_ID[id];
   return (
     <div className="mt-4 min-h-[5.5rem]" aria-live="polite">
-      <p className="flex items-center gap-2 text-[1.15rem] font-[760]">
+      <p className="flex items-center gap-2 text-[1.15rem] font-[700]">
         <LineBullet id={id} size="sm" />
         {line.name}
       </p>
@@ -216,10 +216,10 @@ function Tracks({
               )}
             {wide && (
               <text
-                x={Math.max(t.tailStart + 14, 312)}
+                x={Math.max(t.tailStart + 12, 304)}
                 y={t.y - 10}
                 className="signage"
-                fontSize={13.5}
+                fontSize={12.5}
                 fill={on ? "var(--color-ink)" : "var(--color-ink-3)"}
                 opacity={on ? 1 : 0.55}
               >

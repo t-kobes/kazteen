@@ -8,6 +8,7 @@ import { Diagram } from "@/components/metro/Diagram";
 import { LineBullet } from "@/components/metro/LineBullet";
 import { ButtonLink } from "@/components/ui/Button";
 import { AnalysisPanel } from "@/components/ai/AnalysisPanel";
+import { SaveResult } from "./SaveResult";
 import { LINE_BY_ID } from "@/lib/ent/lines";
 import { matchLines } from "@/lib/riasec/match";
 import { decodeProfile, topScales } from "@/lib/riasec/score";
@@ -42,7 +43,7 @@ export function ResultView() {
         <div className="lg:col-span-6">
           <h1 className="display text-[clamp(2.6rem,6.4vw,4.8rem)]">Три линии, которые тебе подходят</h1>
           <p className="mt-5 max-w-[36rem] text-[1.15rem] text-ink-2">
-            Твой профиль: <strong className="font-[750] text-ink">{SCALES[lead[0]].name} + {SCALES[lead[1]].name}</strong>.
+            Твой профиль: <strong className="font-[700] text-ink">{SCALES[lead[0]].name} + {SCALES[lead[1]].name}</strong>.
             Ниже пары, которые сильнее всего совпадают с твоими интересами. Нажми на линию, чтобы увидеть все станции.
           </p>
 
@@ -100,7 +101,7 @@ export function ResultView() {
             {SCALE_ORDER.map((s) => (
               <div key={s}>
                 <div className="flex items-baseline justify-between gap-4">
-                  <dt className="font-[750]">
+                  <dt className="font-[700]">
                     {SCALES[s].name} <span className="font-normal text-ink-3">— {SCALES[s].about}</span>
                   </dt>
                   <dd className="signage tnum text-[1.2rem]">{profile[s]}</dd>
@@ -169,6 +170,7 @@ function ShareRow({ code }: { code: string }) {
         {copied ? <Check className="h-5 w-5" aria-hidden="true" /> : <Link2 className="h-5 w-5" aria-hidden="true" />}
         {copied ? "Ссылка скопирована" : "Поделиться маршрутом"}
       </button>
+      <SaveResult code={code} />
       <Link href="/test" className="signage text-[1.1rem] text-ink-3 hover:text-ink">
         Пройти заново
       </Link>

@@ -14,6 +14,7 @@ import type { Profile } from "@/lib/riasec/score";
 import { KEYS, readJSON, writeJSON } from "@/lib/storage";
 import { useHydrated } from "@/lib/hydration";
 import { errorText } from "./errors";
+import { StepsToPlan } from "./StepsToPlan";
 
 const SUBJECTS = [
   "Математика", "Физика", "Информатика", "Химия", "Биология", "География",
@@ -105,6 +106,7 @@ function Panel({ code, initial }: { code: string; initial: Questionnaire }) {
           <ThinkingTrace text={reasoning} busy={busy && !json} />
           {error && <p role="alert" className="mt-6 rounded-[var(--radius-plate)] border-2 border-alarm px-4 py-3 text-alarm">{errorText(error)}</p>}
           {analysis && <AnalysisView a={analysis} />}
+          {!busy && analysis?.nextSteps && analysis.nextSteps.length > 0 && <StepsToPlan steps={analysis.nextSteps} />}
           {!busy && analysis && (
             <p className="mt-10 border-t border-rule pt-4 text-[0.92rem] text-ink-3">
               Разбор сделал ИИ (Gemini) по твоим ответам и справке KTC о ЕНТ. Это ориентир, а не решение. Коды
@@ -133,7 +135,7 @@ function ThinkingTrace({ text, busy }: { text: string; busy: boolean }) {
 function AnalysisView({ a }: { a: PartialAnalysis }) {
   return (
     <div className="mt-8">
-      {a.summary && <p className="max-w-[48rem] text-[1.35rem] leading-[1.45] font-[560]">{a.summary}</p>}
+      {a.summary && <p className="max-w-[48rem] text-[1.35rem] leading-[1.45] font-[500]">{a.summary}</p>}
 
       {a.directions && a.directions.length > 0 && (
         <ol className="mt-10 space-y-6">
@@ -143,7 +145,7 @@ function AnalysisView({ a }: { a: PartialAnalysis }) {
                 <div className="flex items-start gap-3 md:col-span-4">
                   {d.line && isLineId(d.line) && <LineBullet id={d.line} size="lg" />}
                   <div>
-                    <h3 className="text-[1.35rem] font-[820] leading-tight">{d.title}</h3>
+                    <h3 className="text-[1.35rem] font-[800] leading-tight">{d.title}</h3>
                     {d.line && isLineId(d.line) && <p className="text-[0.95rem] text-ink-3">{LINE_BY_ID[d.line].name}</p>}
                   </div>
                 </div>
@@ -193,7 +195,7 @@ function AnalysisView({ a }: { a: PartialAnalysis }) {
 
       {a.nextSteps && a.nextSteps.length > 0 && (
         <div className="mt-12">
-          <h3 className="text-[1.6rem] font-[820]">Следующие шаги</h3>
+          <h3 className="text-[1.6rem] font-[800]">Следующие шаги</h3>
           <ol className="relative mt-6 space-y-6 pl-10">
             <span aria-hidden="true" className="absolute bottom-2 left-[11px] top-2 w-[5px] rounded-full bg-[var(--accent)]" />
             {a.nextSteps.map((s, i) =>
@@ -201,7 +203,7 @@ function AnalysisView({ a }: { a: PartialAnalysis }) {
                 <li key={i} className="relative">
                   <span aria-hidden="true" className="absolute -left-10 top-0.5 h-7 w-7 rounded-full border-[5px] border-ink bg-white" />
                   <p className="signage text-[1rem] text-ink-3">{s.when}</p>
-                  <p className="text-[1.15rem] font-[760]">{s.title}</p>
+                  <p className="text-[1.15rem] font-[700]">{s.title}</p>
                   {s.detail && <p className="mt-1 text-ink-2">{s.detail}</p>}
                 </li>
               ) : null,
@@ -218,7 +220,7 @@ function AnalysisView({ a }: { a: PartialAnalysis }) {
               <li key={question}>
                 <Link
                   href={`/mentor?q=${encodeURIComponent(question)}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-4 py-2 text-[1rem] font-[650] transition-colors hover:bg-ink hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-4 py-2 text-[1rem] font-[600] transition-colors hover:bg-ink hover:text-white"
                 >
                   {question} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -379,7 +381,7 @@ function Segmented<T extends string>({
         {options.map(([v, label]) => (
           <label
             key={v}
-            className={`cursor-pointer rounded-full border-2 px-4 py-2 text-[1rem] font-[650] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-[var(--accent)] ${
+            className={`cursor-pointer rounded-full border-2 px-4 py-2 text-[1rem] font-[600] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-[var(--accent)] ${
               value === v ? "border-ink bg-ink text-white" : "border-rule bg-plate hover:border-ink"
             }`}
           >

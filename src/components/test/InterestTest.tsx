@@ -154,7 +154,7 @@ function TestFlow({ saved }: { saved: Progress | null }) {
           tabIndex={-1}
           className="display mt-3 max-w-[22ch] text-[clamp(2rem,5vw,3.6rem)] outline-none"
         >
-          {item.text}
+          {keepHyphens(item.text)}
         </p>
 
         <fieldset className="mt-10" disabled={finishing}>
@@ -178,7 +178,7 @@ function TestFlow({ saved }: { saved: Progress | null }) {
                     className="sr-only"
                   />
                   <span className={`signage tnum text-[1.4rem] leading-none ${selected ? "" : "text-ink-3"}`}>{opt.value}</span>
-                  <span className="text-[1.05rem] font-[650] leading-tight">{opt.label}</span>
+                  <span className="text-[1.05rem] font-[600] leading-tight">{opt.label}</span>
                 </label>
               );
             })}
@@ -243,5 +243,18 @@ function Progress({ index, answers, onJump }: { index: number; answers: Answers;
         );
       })}
     </ol>
+  );
+}
+
+/** «что-то» не должно разрываться на «что-» и «то». */
+function keepHyphens(text: string) {
+  return text.split(/(\S+-\S+)/).map((part, i) =>
+    /\S+-\S+/.test(part) ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
   );
 }

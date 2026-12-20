@@ -13,7 +13,7 @@ export function Footer() {
             <span className="rounded-full bg-white p-1.5">
               <LogoMark className="h-8 w-8" />
             </span>
-            <span className="text-[1.6rem] font-[880] tracking-[-0.02em]">KazTeenCommunity</span>
+            <span className="text-[1.6rem] font-[900] tracking-[-0.02em]">KazTeenCommunity</span>
           </div>
           <p className="mt-4 max-w-[42ch] text-white/70">
             Сообщество и навигатор поступления для школьников Казахстана. Для ученика всё бесплатно.

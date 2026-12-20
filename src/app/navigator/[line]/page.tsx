@@ -8,6 +8,9 @@ import { ButtonLink } from "@/components/ui/Button";
 import { LINES, LINE_BY_ID, isLineId, type Line, type LineId } from "@/lib/ent/lines";
 import { CHECKED_AT, KEY_RULES, SOURCES, THRESHOLDS, type ThresholdId } from "@/lib/ent/rules";
 
+/** Все 13 страниц пререндерятся целиком: блокирующая навигация здесь дешевле скелета. */
+export const instant = false;
+
 export function generateStaticParams() {
   return LINES.map((l) => ({ line: l.id }));
 }
@@ -67,7 +70,7 @@ export default async function LinePage({ params }: { params: Promise<{ line: str
 
       <div className="mx-auto grid max-w-[1240px] gap-14 px-5 pt-14 md:px-8 lg:grid-cols-12">
         <section aria-labelledby="stations-title" className="lg:col-span-6">
-          <h2 id="stations-title" className="text-[1.8rem] font-[850] tracking-[-0.01em]">
+          <h2 id="stations-title" className="text-[1.8rem] font-[800] tracking-[-0.01em]">
             Станции линии
           </h2>
           <ol className="relative mt-8">
@@ -80,7 +83,7 @@ export default async function LinePage({ params }: { params: Promise<{ line: str
                   <span aria-hidden="true" className="absolute left-[21px] top-[13px] h-[8px] w-[18px] rounded-r-sm" style={{ background: l.color }} />
                 )}
                 <div>
-                  <p className="text-[1.3rem] font-[760] leading-tight">{s.name}</p>
+                  <p className="text-[1.3rem] font-[700] leading-tight">{s.name}</p>
                   {s.interchange?.length ? (
                     <p className="mt-2 flex flex-wrap items-center gap-1.5 text-[0.95rem] text-ink-3">
                       <span>Пересадка:</span>
@@ -172,7 +175,7 @@ function NeighbourLink({ id, dir }: { id: LineId; dir: "prev" | "next" }) {
       <LineBullet id={id} size="md" />
       <span>
         <span className="signage block text-[0.9rem] text-ink-3">{dir === "prev" ? "Предыдущая линия" : "Следующая линия"}</span>
-        <span className="font-[750] group-hover:underline">{l.name}</span>
+        <span className="font-[700] group-hover:underline">{l.name}</span>
       </span>
     </Link>
   );

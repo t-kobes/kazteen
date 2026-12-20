@@ -6,10 +6,13 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { LogoMark } from "./Logo";
 import { NAV } from "./nav";
+import { authClient } from "@/lib/auth-client";
 
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { data: session } = authClient.useSession();
+  const account = session ? { href: "/plan", label: "Мой план" } : { href: "/login", label: "Войти" };
 
   useEffect(() => {
     if (!open) return;
@@ -26,7 +29,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-2.5 rounded-sm" onClick={() => setOpen(false)}>
           <LogoMark />
           <span className="flex flex-col leading-none">
-            <span className="text-[1.35rem] font-[880] tracking-[-0.02em]">KTC</span>
+            <span className="text-[1.35rem] font-[900] tracking-[-0.02em]">KTC</span>
             <span className="signage hidden text-[0.72rem] text-ink-3 sm:block">KazTeenCommunity</span>
           </span>
         </Link>
@@ -45,10 +48,10 @@ export function Header() {
         </nav>
 
         <Link
-          href="/login"
+          href={account.href}
           className="signage hidden rounded-full border-2 border-ink px-4 py-1.5 text-[1rem] transition-colors hover:bg-ink hover:text-white md:inline-flex"
         >
-          Войти
+          {account.label}
         </Link>
 
         <button
@@ -66,7 +69,7 @@ export function Header() {
       {open && (
         <nav id="mobile-nav" aria-label="Меню" className="border-t border-rule bg-plate md:hidden">
           <ul className="mx-auto max-w-[1240px] px-5 py-3">
-            {[...NAV, { href: "/login", label: "Войти" }].map((item) => (
+            {[...NAV, account].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

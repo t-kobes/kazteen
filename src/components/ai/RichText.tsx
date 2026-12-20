@@ -69,7 +69,7 @@ function inline(s: string): ReactNode[] {
     const tok = m[0];
     if (tok.startsWith("**")) {
       out.push(
-        <strong key={idx} className="font-[760]">
+        <strong key={idx} className="font-[700]">
           {tok.slice(2, -2)}
         </strong>,
       );

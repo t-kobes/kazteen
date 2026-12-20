@@ -1,17 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Sofia_Sans, Sofia_Sans_Condensed } from "next/font/google";
+import { Fira_Sans, Fira_Sans_Condensed } from "next/font/google";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import "./globals.css";
 
-const sofia = Sofia_Sans({
-  variable: "--font-sofia",
+// Fira: полная казахская кириллица (Ә Ғ Қ Ң Ө Ұ Ү Һ І) и русские формы букв по умолчанию.
+const fira = Fira_Sans({
+  variable: "--font-fira",
+  weight: ["400", "500", "600", "700", "800", "900"],
   subsets: ["cyrillic", "cyrillic-ext", "latin"],
   display: "swap",
 });
 
-const sofiaCond = Sofia_Sans_Condensed({
-  variable: "--font-sofia-cond",
+const firaCond = Fira_Sans_Condensed({
+  variable: "--font-fira-cond",
+  weight: ["500", "600", "700", "800"],
   subsets: ["cyrillic", "cyrillic-ext", "latin"],
   display: "swap",
 });
@@ -41,7 +44,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${sofia.variable} ${sofiaCond.variable} antialiased`}>
+    <html lang="ru" className={`${fira.variable} ${firaCond.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
