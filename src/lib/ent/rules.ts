@@ -82,6 +82,8 @@ export type SessionId = "january" | "march" | "main" | "august";
 export interface Session {
   id: SessionId;
   name: string;
+  /** «на январскую сессию» */
+  nameAcc: string;
   purpose: string;
   /** Месяц и день начала/конца окна; приём январской сессии идёт в декабре предыдущего года. */
   apply: { from: [number, number]; to: [number, number]; prevYear?: boolean };
@@ -92,6 +94,7 @@ export const SESSIONS: Session[] = [
   {
     id: "january",
     name: "Январская",
+    nameAcc: "январскую",
     purpose: "Платное обучение и отдельные категории",
     apply: { from: [12, 20], to: [12, 30], prevYear: true },
     test: { from: [1, 10], to: [2, 10] },
@@ -99,6 +102,7 @@ export const SESSIONS: Session[] = [
   {
     id: "march",
     name: "Мартовская",
+    nameAcc: "мартовскую",
     purpose: "Платное обучение и отдельные категории",
     apply: { from: [2, 15], to: [2, 25] },
     test: { from: [3, 1], to: [4, 6] },
@@ -106,6 +110,7 @@ export const SESSIONS: Session[] = [
   {
     id: "main",
     name: "Основная",
+    nameAcc: "основную",
     purpose: "Конкурс государственных грантов и платное обучение",
     apply: { from: [4, 10], to: [4, 25] },
     test: { from: [5, 10], to: [7, 10] },
@@ -113,6 +118,7 @@ export const SESSIONS: Session[] = [
   {
     id: "august",
     name: "Августовская",
+    nameAcc: "августовскую",
     purpose: "Платное обучение",
     apply: { from: [7, 25], to: [8, 5] },
     test: { from: [8, 10], to: [8, 20] },
