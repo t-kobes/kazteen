@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         {SECTIONS.map(([t, d]) => (
           <div key={t} className="border-t-[3px] border-ink pt-3">
             <dt className="text-[1.3rem] font-[800]">{t}</dt>
-            <dd className="mt-2 text-[1.08rem] text-ink-2">{d}</dd>
+            <dd className="mt-2 max-w-[64ch] text-[1.08rem] text-ink-2">{d}</dd>
           </div>
         ))}
       </dl>

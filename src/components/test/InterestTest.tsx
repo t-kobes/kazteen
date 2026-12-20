@@ -102,7 +102,7 @@ function TestFlow({ saved }: { saved: Progress | null }) {
     return (
       <div className="mx-auto max-w-[860px] px-5 pb-10 pt-12 md:px-8 md:pt-20">
         <h1 className="display text-[clamp(2.8rem,7vw,5rem)]">Тест интересов</h1>
-        <p className="mt-6 max-w-[40rem] text-[1.2rem] text-ink-2">
+        <p className="mt-6 max-w-[36rem] text-[1.2rem] text-ink-2">
           36 коротких утверждений о занятиях. Отмечай, насколько тебе это интересно, не думая, умеешь ли
           ты это и что скажут другие. Правильных ответов нет. Результат появится сразу, без регистрации.
         </p>
@@ -218,8 +218,8 @@ function Progress({ index, answers, onJump }: { index: number; answers: Answers;
       <span aria-hidden="true" className="absolute inset-x-0 top-1/2 h-[4px] -translate-y-1/2 rounded-full bg-mute" />
       <span
         aria-hidden="true"
-        className="absolute left-0 top-1/2 h-[4px] -translate-y-1/2 rounded-full bg-[var(--accent)] transition-[width] duration-500 ease-[var(--ease-out-expo)]"
-        style={{ width: `${(index / (TOTAL - 1)) * 100}%` }}
+        className="absolute inset-x-0 top-1/2 h-[4px] origin-left -translate-y-1/2 rounded-full bg-[var(--accent)] transition-transform duration-500 ease-[var(--ease-out-expo)]"
+        style={{ transform: `scaleX(${index / (TOTAL - 1)})` }}
       />
       {ITEMS.map((it, i) => {
         const done = answers[it.id] !== undefined;

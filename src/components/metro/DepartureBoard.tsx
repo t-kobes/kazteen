@@ -54,7 +54,7 @@ export function DepartureBoard({ className = "" }: { className?: string }) {
                     <span className="inline-flex items-center gap-2">
                       <span
                         aria-hidden="true"
-                        className={`h-2.5 w-2.5 rounded-full ${live ? "bg-signal shadow-[0_0_10px_2px_rgba(255,176,0,0.55)]" : "bg-white/20"}`}
+                        className={`h-2.5 w-2.5 rounded-full ${live ? "bg-signal ring-2 ring-signal/35 ring-offset-2 ring-offset-ink" : "bg-white/20"}`}
                       />
                       {s.name}
                     </span>

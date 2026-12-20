@@ -18,7 +18,7 @@ export default function SchoolsPage() {
     <div className="mx-auto max-w-[1240px] px-5 pt-10 md:px-8 md:pt-14">
       <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <h1 className="display text-[clamp(2.6rem,6vw,4.6rem)]">Профориентация для всего класса</h1>
+          <h1 className="display text-[clamp(2.3rem,5vw,4rem)]">Профориентация для всего класса</h1>
           <p className="mt-6 max-w-[38rem] text-[1.15rem] text-ink-2">
             Мы готовим кабинет для профориентаторов, психологов и классных руководителей 8–11 классов. Ищем
             несколько школ для пилота: подключим класс, соберём обратную связь и доведём отчёты до того вида,

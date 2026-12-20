@@ -17,7 +17,7 @@ export default function NavigatorPage() {
     <div className="mx-auto max-w-[1240px] px-5 pt-10 md:px-8 md:pt-14">
       <div className="grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <h1 className="display text-[clamp(2.8rem,6.6vw,5rem)]">Схема профильных пар</h1>
+          <h1 className="display text-[clamp(2.6rem,5.4vw,4.3rem)]">Схема профильных пар</h1>
           <p className="mt-6 max-w-[34rem] text-[1.15rem] text-ink-2">
             Каждая пара — это линия. Станции на ней — направления, куда она ведёт. Кружки с обводкой —
             пересадки: туда можно попасть и с других линий. Выбирай линию от станции, а не наоборот.
@@ -56,7 +56,7 @@ export default function NavigatorPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 max-w-[52rem] text-[0.95rem] text-ink-3">
+        <p className="mt-6 max-w-[44rem] text-[0.95rem] text-ink-3">
           Станции — ориентир по открытым источникам ({" "}
           <a href={SOURCES.pairsGuide.url} target="_blank" rel="noopener" className="underline">EduTest</a>,{" "}
           <a href={SOURCES.pairsTable.url} target="_blank" rel="noopener" className="underline">BilimCalc</a>

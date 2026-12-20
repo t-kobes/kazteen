@@ -179,7 +179,7 @@ export default function Home() {
             <h2 id="schools-title" className="display text-[clamp(2.2rem,4.6vw,3.6rem)]">
               Профориентация для всего класса
             </h2>
-            <p className="mt-5 max-w-[46ch] text-[1.15rem] opacity-90">
+            <p className="mt-5 max-w-[46ch] text-[1.15rem]">
               Готовим кабинет для профориентаторов и классных руководителей: результаты класса по шкалам
               интересов, распределение по профильным парам и отчёт к родительскому собранию. Для
               учеников KTC остаётся бесплатным.

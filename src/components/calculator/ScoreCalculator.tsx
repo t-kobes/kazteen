@@ -158,7 +158,7 @@ function Instrument({ f, label, value, onChange }: { f: FieldResult; label: stri
       />
       <div className="col-span-2">
         <div className="relative h-3 rounded-full bg-mute/60" aria-hidden="true">
-          <div className="h-full rounded-full transition-[width,background] duration-300" style={{ width: `${pct}%`, background: tone }} />
+          <div className="h-full origin-left rounded-full transition-[transform,background-color] duration-300" style={{ transform: `scaleX(${pct / 100})`, background: tone }} />
           <span className="absolute -top-1 h-5 w-[3px] rounded-full bg-ink" style={{ left: `calc(${minPct}% - 1.5px)` }} />
         </div>
         <p id={`${id}-state`} className="mt-1.5 text-[0.95rem]" style={{ color: f.status === "below" ? "var(--color-alarm)" : undefined }}>

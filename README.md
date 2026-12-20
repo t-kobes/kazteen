@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KTC — KazTeenCommunity
 
-## Getting Started
+Навигатор поступления для школьников Казахстана 9–11 класса. На ЕНТ сдают два профильных предмета, и эта пара решает, на какие специальности можно подать документы. Выбирают её один раз. KTC помогает выбрать пару от будущей профессии, а не от любимого предмета.
 
-First, run the development server:
+![KTC](public/og.png)
+
+## Что внутри
+
+- **Тест интересов** — 36 утверждений по модели Холланда (RIASEC), считается мгновенно и без регистрации. Прогресс сохраняется в браузере.
+- **Маршрут** — какие профильные пары подходят профилю и почему. Рядом «рабочий чертёж»: баллы по шкалам и совпадение с каждой линией. Результат открывается по ссылке, ей можно поделиться.
+- **Схема пар** — 12 профильных пар ЕНТ и творческий экзамен в виде схемы метро: линии — пары, станции — направления, кружки — пересадки. Коды групп программ указаны только там, где сверены с перечнем НЦТ.
+- **Табло ЕНТ** — окна приёма заявлений и тестирования по действующим правилам, статус считается по времени Алматы.
+- **Калькулятор баллов** — минимум по каждому предмету и пороги 50 / 65 / 70 / 75.
+- **ИИ-разбор** — Gemini рассуждает над профилем и анкетой (класс, город, сильные и слабые предметы, пробный балл, бюджет) и возвращает направления, совет по паре, цель по баллам и шаги с датами. Ход рассуждения виден.
+- **Наставник** — чат на Gemini с поиском Google: всё, что меняется каждый год, он проверяет и показывает источник. Учитывает результат теста. При признаках беды отвечает телефоном доверия 150.
+- **Аккаунт и план** — сохранённый маршрут и личный план на одной оси времени с окнами ЕНТ.
+- **Для школ** — заявка на пилот кабинета профориентатора.
+
+## Стек
+
+Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, Vercel AI SDK 7 + Gemini, Neon Postgres + Drizzle ORM, Better Auth, Vitest. Хостинг — Vercel.
+
+## Запуск
 
 ```bash
+npm install
+cp .env.example .env.local   # заполнить ключи
+npm run db:migrate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Переменные окружения:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Переменная | Зачем |
+| --- | --- |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | ключ Gemini API |
+| `GEMINI_MODEL` | модель, по умолчанию `gemini-3.5-flash` |
+| `DATABASE_URL`, `DATABASE_URL_UNPOOLED` | Neon Postgres |
+| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` | сессии |
+| `NEXT_PUBLIC_SITE_URL` | адрес сайта для SEO |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Без ключа Gemini и базы сайт работает: тест, схема, табло и калькулятор не зависят ни от ИИ, ни от аккаунта.
 
-## Learn More
+## Тесты
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm test
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Покрыта вся логика без интерфейса: календарь сессий (границы окон по времени Алматы), калькулятор (минимумы, обрезка ввода, пороги), подсчёт теста, ссылки на результат, подбор линий, целостность схемы.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Данные
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Правила ЕНТ сверены 20.12.2026 по данным [НЦТ](https://testcenter.kz/) и открытым разборам правил приёма. Всё, что меняется каждый год, хранится в `src/lib/ent/rules.ts` с датой проверки. Перед подачей документов сверяйтесь с testcenter.kz.

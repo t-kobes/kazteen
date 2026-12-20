@@ -50,7 +50,7 @@ export default async function LinePage({ params }: { params: Promise<{ line: str
       <AccentFlood id={l.id} />
       <section style={{ background: l.color, color: l.onColor }}>
         <div className="mx-auto max-w-[1240px] px-5 pb-12 pt-10 md:px-8 md:pb-16 md:pt-14">
-          <Link href="/navigator" className="signage text-[1.05rem] underline decoration-2 underline-offset-4 opacity-85 hover:opacity-100">
+          <Link href="/navigator" className="signage text-[1.05rem] underline decoration-2 underline-offset-4">
             Схема пар
           </Link>
           <div className="mt-6 flex flex-wrap items-center gap-5">
@@ -59,7 +59,7 @@ export default async function LinePage({ params }: { params: Promise<{ line: str
             </span>
             <h1 className="display max-w-[18ch] text-[clamp(2.4rem,6vw,4.6rem)]">{l.name}</h1>
           </div>
-          <p className="mt-6 max-w-[44rem] text-[1.2rem] opacity-90">
+          <p className="mt-6 max-w-[44rem] text-[1.2rem]">
             {l.subjects
               ? `Профильные предметы: ${l.subjects[0].toLowerCase()} и ${l.subjects[1].toLowerCase()}, по 40 заданий и до 50 баллов каждый.`
               : "Профильной пары нет: вместо неё творческие экзамены в вузе."}

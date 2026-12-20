@@ -53,13 +53,15 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/15">
-        <p className="mx-auto max-w-[1240px] px-5 py-5 text-[0.9rem] text-white/60 md:px-8">
+        <div className="mx-auto max-w-[1240px] px-5 py-5 md:px-8">
+        <p className="max-w-[72ch] text-[0.9rem] text-white/60">
           Правила ЕНТ сверены {formatChecked(CHECKED_AT)} по{" "}
           <a href={SOURCES.testcenter.url} target="_blank" rel="noopener" className="underline hover:text-white">
             данным НЦТ
           </a>
           . Перед подачей документов перепроверь на testcenter.kz — правила обновляются каждый год.
         </p>
+        </div>
       </div>
     </footer>
   );
