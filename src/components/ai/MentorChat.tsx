@@ -63,7 +63,7 @@ export function MentorChat() {
               : "Пройди тест интересов — тогда наставник будет учитывать твой профиль."}
           </p>
           <p className="mt-8 border-t border-rule pt-4 text-[0.92rem] text-ink-3">
-            Это ИИ (Gemini), он может ошибаться — сверяй важное на testcenter.kz. Если тебе сейчас тяжело,
+            Это ИИ, он может ошибаться — сверяй важное на testcenter.kz. Если тебе сейчас тяжело,
             позвони на <a href="tel:150" className="font-[700] text-ink underline">150</a> — бесплатно и
             круглосуточно.
           </p>

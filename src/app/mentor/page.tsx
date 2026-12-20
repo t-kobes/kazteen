@@ -4,7 +4,7 @@ import { MentorChat } from "@/components/ai/MentorChat";
 
 export const metadata: Metadata = {
   title: "ИИ-наставник",
-  description: "Задай вопрос о профильных парах, вузах, грантах и сроках ЕНТ. Наставник на Gemini ищет свежие данные и показывает источники.",
+  description: "Задай вопрос о профильных парах, вузах, грантах и сроках ЕНТ. ИИ-наставник отвечает прямо и показывает источники.",
 };
 
 export default function MentorPage() {

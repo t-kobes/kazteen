@@ -1,11 +1,12 @@
 import { google } from "@ai-sdk/google";
-import { convertToModelMessages, createUIMessageStreamResponse, streamText, toUIMessageStream, type UIMessage } from "ai";
+import { convertToModelMessages, createUIMessageStream, createUIMessageStreamResponse, streamText, toUIMessageStream, type UIMessage } from "ai";
 import { z } from "zod";
 import { model, hasGeminiKey, thinking } from "@/lib/ai/model";
 import { entFacts, profileFacts, SAFETY } from "@/lib/ai/context";
 import { decodeProfile } from "@/lib/riasec/score";
 import { matchLines } from "@/lib/riasec/match";
 import { clientKey, consumeLocal } from "@/lib/ratelimit";
+import { MENTOR_SCOPE, OFF_TOPIC_REPLY, offTopic } from "@/lib/ai/scope";
 
 export const maxDuration = 120;
 
@@ -31,8 +32,25 @@ export async function POST(req: Request) {
 
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Не получилось прочитать сообщение." }, { status: 400 });
-  if (lastUserText(parsed.data.messages).length > MAX_CHARS) {
+  const question = lastUserText(parsed.data.messages);
+  if (question.length > MAX_CHARS) {
     return Response.json({ error: `Слишком длинное сообщение: до ${MAX_CHARS} символов.` }, { status: 400 });
+  }
+
+  // Явно чужие задачи отвечаем сразу, без ИИ: так граница не зависит от модели и не тратит квоту.
+  if (offTopic(question)) {
+    return createUIMessageStreamResponse({
+      stream: createUIMessageStream({
+        execute: ({ writer }) => {
+          const id = crypto.randomUUID();
+          writer.write({ type: "start" });
+          writer.write({ type: "text-start", id });
+          writer.write({ type: "text-delta", id, delta: OFF_TOPIC_REPLY });
+          writer.write({ type: "text-end", id });
+          writer.write({ type: "finish" });
+        },
+      }),
+    });
   }
 
   const profile = decodeProfile(parsed.data.profile);
@@ -42,7 +60,8 @@ export async function POST(req: Request) {
     model: model(),
     instructions: [
       "Ты — наставник KTC: помогаешь школьникам Казахстана выбрать профессию, профильную пару ЕНТ, вуз и подготовиться к поступлению. Ты не официальный представитель НЦТ или вузов.",
-      "Отвечай по-русски; если пишут по-казахски — отвечай по-казахски. На «ты», дружелюбно, без канцелярита. Обычно 3–8 предложений или короткий список. Заканчивай одним конкретным следующим шагом или встречным вопросом.",
+      "Отвечай по-русски; если пишут по-казахски — отвечай по-казахски. На «ты», тепло, но без канцелярита и без лести.",
+      MENTOR_SCOPE,
       "Всё, что меняется каждый год (проходные баллы на грант, число грантов, даты, стоимость обучения, правила вузов), проверяй поиском и называй источник. Предпочитай официальные сайты: testcenter.kz, edu.gov.kz, сайты вузов. Если надёжного источника нет — так и скажи и подскажи, где проверить.",
       "Не обещай грант и не пугай. Если цель далека от реального балла — честно покажи разрыв и план, как его сократить.",
       "Тест KTC показывает интересы, а не способности. Решение остаётся за подростком и семьёй.",

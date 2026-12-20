@@ -109,7 +109,7 @@ function Panel({ code, initial }: { code: string; initial: Questionnaire }) {
           {!busy && analysis?.nextSteps && analysis.nextSteps.length > 0 && <StepsToPlan steps={analysis.nextSteps} />}
           {!busy && analysis && (
             <p className="mt-10 border-t border-rule pt-4 text-[0.92rem] text-ink-3">
-              Разбор сделал ИИ (Gemini) по твоим ответам и справке KTC о ЕНТ. Это ориентир, а не решение. Коды
+              Разбор сделал ИИ по твоим ответам и справке KTC о ЕНТ. Это ориентир, а не решение. Коды
               программ и проходные баллы сверяй на testcenter.kz и сайтах вузов.
             </p>
           )}
@@ -256,7 +256,7 @@ function QuestionnaireForm({
     >
       <p className="max-w-[46rem] text-[1.1rem] text-ink-2">
         Тест знает твои интересы, но не знает оценки, город и планы семьи. Ответь на несколько вопросов, и
-        наставник на Gemini соберёт личный разбор: направления, пару, цель по баллам и шаги с датами.
+        ИИ-наставник соберёт личный разбор: направления, пару, цель по баллам и шаги с датами.
         Ничего не сохраняется на сервере.
       </p>
 
