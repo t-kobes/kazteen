@@ -1,6 +1,9 @@
 import "server-only";
 import { google, type GoogleLanguageModelOptions } from "@ai-sdk/google";
 import { APICallError, wrapLanguageModel, type LanguageModel, type LanguageModelMiddleware } from "ai";
+import { gt, sql } from "drizzle-orm";
+import { db, hasDatabase } from "@/lib/db";
+import { aiHealth } from "@/lib/db/schema";
 
 /** Основная модель задаётся переменной окружения, чтобы менять её без релиза. */
 export const MODEL_ID = process.env.GEMINI_MODEL ?? "gemini-3.5-flash";
@@ -80,6 +83,34 @@ const COOLDOWN_MS = 5 * 60_000;
 const SEARCH_OFF_MS = 10 * 60_000;
 const cooling = new Map<string, number>();
 let searchOffUntil = 0;
+let healthLoadedAt = 0;
+
+/** Подтягиваем, что узнали другие инстансы: не чаще раза в 20 секунд. */
+async function loadHealth() {
+  if (!hasDatabase() || Date.now() - healthLoadedAt < 20_000) return;
+  healthLoadedAt = Date.now();
+  try {
+    const rows = await db.select().from(aiHealth).where(gt(aiHealth.until, new Date()));
+    for (const r of rows) {
+      const until = r.until.getTime();
+      if (r.key === "search") searchOffUntil = Math.max(searchOffUntil, until);
+      else cooling.set(r.key, Math.max(cooling.get(r.key) ?? 0, until));
+    }
+  } catch {
+    /* база недоступна — живём на локальном состоянии */
+  }
+}
+
+function remember(key: string, until: number) {
+  if (key === "search") searchOffUntil = until;
+  else cooling.set(key, until);
+  if (!hasDatabase()) return;
+  const at = new Date(until);
+  db.insert(aiHealth)
+    .values({ key, until: at })
+    .onConflictDoUpdate({ target: aiHealth.key, set: { until: sql`excluded.until` } })
+    .catch(() => {});
+}
 
 function describe(error: unknown) {
   if (error instanceof SilentModelError) return `молчит дольше ${FIRST_CHUNK_MS / 1000} с`;
@@ -93,6 +124,7 @@ function fallbackTo(next: ModelV | null): LanguageModelMiddleware {
     specificationVersion: "v4",
     wrapStream: async ({ model: self, params }) => {
       const id = (self as ModelV).modelId;
+      await loadHealth();
       const now = Date.now();
       if (next && (cooling.get(id) ?? 0) > now) return next.doStream(params);
 
@@ -107,7 +139,7 @@ function fallbackTo(next: ModelV | null): LanguageModelMiddleware {
       console.warn(`[ai] ${id}: ${describe(failure)}`);
       // Поиск Google требует платного тарифа: без квоты отвечаем без поиска, а не ошибкой.
       if (useSearch && APICallError.isInstance(failure) && failure.statusCode === 429) {
-        searchOffUntil = Date.now() + SEARCH_OFF_MS;
+        remember("search", Date.now() + SEARCH_OFF_MS);
         try {
           return await streamWithDeadline(self as ModelV, noSearch);
         } catch (error) {
@@ -116,7 +148,7 @@ function fallbackTo(next: ModelV | null): LanguageModelMiddleware {
         }
       }
       if (recoverable(failure)) {
-        cooling.set(id, Date.now() + COOLDOWN_MS);
+        remember(id, Date.now() + COOLDOWN_MS);
         return next!.doStream(params);
       }
       throw failure;

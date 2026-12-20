@@ -46,3 +46,9 @@ export const schoolLeads = pgTable("school_leads", {
   comment: text("comment"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 });
+
+/** Общий для всех инстансов предохранитель ИИ: какую модель или поиск временно пропускать. */
+export const aiHealth = pgTable("ai_health", {
+  key: text("key").primaryKey(),
+  until: timestamp("until", { withTimezone: true }).notNull(),
+});
